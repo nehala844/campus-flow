@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242b36">
+  <meta name="description" content="A compiler lab for C, C++ and Java.">
+  <title>compiler studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/workbench.js"></script>
+</head>
+<body>
+  <header class="title-bar">
+    <div class="wrap title-bar-inner">
+      <h1 class="wordmark"><span class="studio-mark" aria-hidden="true"></span><span>compiler studio</span></h1>
+      <div id="runtime-status" class="runtime-status" role="status">
+        <span class="status-dot" aria-hidden="true"></span><span id="runtime-label">Checking compilers</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="workbench">
+      <div class="command-bar">
+        <div class="language-control">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="c">C</option>
+            <option value="cpp">C++</option>
+            <option value="java">Java</option>
+          </select>
+        </div>
+        <button class="button run-button" id="run" type="button">
+          <span class="play" aria-hidden="true"></span><span id="run-label">Run program</span><kbd id="shortcut" aria-hidden="true">Ctrl ↵</kbd>
+        </button>
+      </div>
+
+      <div class="workspace">
+        <section class="source-panel" aria-label="Source editor">
+          <header class="pane-header source-header">
+            <div class="file-tab"><span class="file-icon" aria-hidden="true"></span><span id="filename">main.c</span></div>
+          </header>
+          <div class="editor">
+            <div class="gutter" aria-hidden="true"><div id="line-numbers"></div></div>
+            <div class="editor-surface">
+              <div class="highlight-view" aria-hidden="true"><pre id="highlight"></pre></div>
+              <textarea id="source" class="source-input" aria-label="Source code" aria-description="Press Escape then Tab to leave the editor." autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off" maxlength="32768"></textarea>
+            </div>
+          </div>
+          <footer class="source-footer"><span id="cursor">Ln 1, Col 1</span><span>UTF-8</span></footer>
+        </section>
+
+        <section class="io-panel" aria-label="Program input and output">
+          <div class="stdin-block">
+            <header class="pane-header"><label for="stdin">Standard input</label></header>
+            <textarea id="stdin" placeholder="Optional input" spellcheck="false" maxlength="8192"></textarea>
+          </div>
+          <div class="stdout-block">
+            <header class="pane-header console-header">
+              <h2>Console</h2>
+              <div class="console-meta">
+                <span id="run-status" role="status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="run-status-label">Ready</span>
+                </span>
+                <span id="run-time"></span>
+              </div>
+            </header>
+            <div class="console-body" tabindex="0">
+              <div id="console-output" role="log" aria-live="polite" aria-label="Execution output">
+                <p class="console-placeholder">Program output appears here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="inspector" aria-labelledby="inspector-title">
+          <header class="pane-header"><h2 id="inspector-title">Compiler stages</h2></header>
+          <div class="inspection">
+            <div id="stages" class="stage-tabs" role="tablist" aria-label="Compiler stages" aria-orientation="vertical"></div>
+            <div id="stage-panel" class="stage-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-tokens">
+              <div class="stage-info">
+                <h3 id="stage-title">Lexical analysis</h3>
+                <p id="stage-description">Split source into keywords, names, literals and operators.</p>
+                <span id="stage-status" class="stage-status" role="status" hidden></span>
+              </div>
+              <div class="stage-result" id="stage-result"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
